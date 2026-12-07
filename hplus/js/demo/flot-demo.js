@@ -5,6 +5,24 @@ function toLocalTime(data) {
     });
 }
 
+// 控制时间轴刻度数量，避免窗口窄时标签重叠
+function timeTicks(axis) {
+    var span = axis.max - axis.min;
+    var steps = [1000, 2000, 5000, 10000, 15000, 30000, 60000, 120000, 300000, 600000, 1800000, 3600000, 7200000, 21600000, 86400000];
+    var step = steps[steps.length - 1];
+    for (var i = 0; i < steps.length; i++) {
+        if (span / steps[i] <= 4) {
+            step = steps[i];
+            break;
+        }
+    }
+    var ticks = [];
+    for (var t = Math.ceil(axis.min / step) * step; t <= axis.max; t += step) {
+        ticks.push(t);
+    }
+    return ticks;
+}
+
 function plotTemperature(temperatureData) {
     var $container = $("#flot-line-chart-temperature");
     if (!temperatureData || !temperatureData.length) {
@@ -26,7 +44,8 @@ function plotTemperature(temperatureData) {
         },
         xaxis: {
             mode: "time",
-            timeformat: "%H:%M:%S"
+            timeformat: "%H:%M:%S",
+            ticks: timeTicks
         },
         colors: ["#e74c3c"],
         grid: {
@@ -95,7 +114,8 @@ $(function() {
             },
             xaxis: {
                 mode: "time",
-                timeformat: "%H:%M:%S"
+                timeformat: "%H:%M:%S",
+                ticks: timeTicks
             },
             colors: ["#1ab394"],
             grid: {
@@ -139,7 +159,8 @@ $(function() {
             },
             xaxis: {
                 mode: "time",
-                timeformat: "%H:%M:%S"
+                timeformat: "%H:%M:%S",
+                ticks: timeTicks
             },
             colors: ["#1ab394"],
             grid: {
@@ -183,7 +204,8 @@ $(function() {
             },
             xaxis: {
                 mode: "time",
-                timeformat: "%H:%M:%S"
+                timeformat: "%H:%M:%S",
+                ticks: timeTicks
             },
             colors: ["#1ab394"],
             grid: {
@@ -227,7 +249,8 @@ $(function() {
             },
             xaxis: {
                 mode: "time",
-                timeformat: "%H:%M:%S"
+                timeformat: "%H:%M:%S",
+                ticks: timeTicks
             },
             colors: ["#1ab394"],
             grid: {
@@ -325,7 +348,8 @@ $("#SamuraiShowdownNETFLIX").click(function ()
                             },
                             xaxis: {
                                 mode: "time",
-                                timeformat: "%H:%M:%S"
+                                timeformat: "%H:%M:%S",
+                                ticks: timeTicks
                             },
                             colors: ["#1ab394"],
                             grid: {
@@ -369,7 +393,8 @@ $("#SamuraiShowdownNETFLIX").click(function ()
                             },
                             xaxis: {
                                 mode: "time",
-                                timeformat: "%H:%M:%S"
+                                timeformat: "%H:%M:%S",
+                                ticks: timeTicks
                             },
                             colors: ["#1ab394"],
                             grid: {
@@ -413,7 +438,8 @@ $("#SamuraiShowdownNETFLIX").click(function ()
                             },
                             xaxis: {
                                 mode: "time",
-                                timeformat: "%H:%M:%S"
+                                timeformat: "%H:%M:%S",
+                                ticks: timeTicks
                             },
                             colors: ["#1ab394"],
                             grid: {
@@ -457,7 +483,8 @@ $("#SamuraiShowdownNETFLIX").click(function ()
                             },
                             xaxis: {
                                 mode: "time",
-                                timeformat: "%H:%M:%S"
+                                timeformat: "%H:%M:%S",
+                                ticks: timeTicks
                             },
                             colors: ["#1ab394"],
                             grid: {
@@ -551,7 +578,8 @@ $("#warriors").click(function ()
                             },
                             xaxis: {
                                 mode: "time",
-                                timeformat: "%H:%M:%S"
+                                timeformat: "%H:%M:%S",
+                                ticks: timeTicks
                             },
                             colors: ["#1ab394"],
                             grid: {
@@ -595,7 +623,8 @@ $("#warriors").click(function ()
                             },
                             xaxis: {
                                 mode: "time",
-                                timeformat: "%H:%M:%S"
+                                timeformat: "%H:%M:%S",
+                                ticks: timeTicks
                             },
                             colors: ["#1ab394"],
                             grid: {
@@ -639,7 +668,8 @@ $("#warriors").click(function ()
                             },
                             xaxis: {
                                 mode: "time",
-                                timeformat: "%H:%M:%S"
+                                timeformat: "%H:%M:%S",
+                                ticks: timeTicks
                             },
                             colors: ["#1ab394"],
                             grid: {
@@ -683,7 +713,8 @@ $("#warriors").click(function ()
                             },
                             xaxis: {
                                 mode: "time",
-                                timeformat: "%H:%M:%S"
+                                timeformat: "%H:%M:%S",
+                                ticks: timeTicks
                             },
                             colors: ["#1ab394"],
                             grid: {
