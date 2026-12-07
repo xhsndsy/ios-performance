@@ -1,7 +1,8 @@
 import logging
+import os
 
 from flask import Flask, jsonify, request
-from flask import render_template
+from flask import render_template, send_from_directory
 from flask_cors import CORS
 from werkzeug.utils import secure_filename
 from utils import getPerfData, getPackageName
@@ -47,10 +48,15 @@ def uploadData():
     file.save('./static/' + secure_filename(file.filename))
     return jsonify('OK')
 
-
 @app.route("/")
 def index():
     return render_template("perf_show.html")
+
+
+@app.route("/hplus/<path:filename>")
+def hplus_static(filename):
+    return send_from_directory(os.path.join(app.root_path, "hplus"), filename)
+
 
 if __name__ == '__main__':
     app.run(debug=True)
