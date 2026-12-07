@@ -71,10 +71,7 @@ python app.py
 
 ### 3. 新增项目
 
-采集后 `main.py` 会自动创建 `static/<项目名>/` 目录，但页面左侧菜单是写死的两个入口。要展示新项目：
-
-1. 在 [templates/perf_show.html](templates/perf_show.html) 的 `#side-menu` 中加一个 `<a id="目录名" ...>`
-2. 在 [hplus/js/demo/flot-demo.js](hplus/js/demo/flot-demo.js) 中参照现有 `#warriors` 的写法，增加对应的 `click` 处理并请求 `/perfdata?department=目录名`
+无需改代码。采集后 `main.py` 会自动创建 `static/<项目名>/` 目录，页面刷新后左侧菜单会自动列出所有包含性能数据文件的目录，点击即可加载对应数据。
 
 ## 数据格式
 

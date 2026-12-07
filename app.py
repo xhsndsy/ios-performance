@@ -50,9 +50,18 @@ def uploadData():
     file.save('./static/' + secure_filename(file.filename))
     return jsonify('OK')
 
+METRIC_FILES = ('cpu.txt', 'gpu.txt', 'fps.txt', 'memory.txt', 'temperature.txt')
+
+
 @app.route("/")
 def index():
-    return render_template("perf_show.html")
+    departments = []
+    static_dir = os.path.join(app.root_path, 'static')
+    for name in sorted(os.listdir(static_dir)):
+        path = os.path.join(static_dir, name)
+        if os.path.isdir(path) and any(os.path.exists(os.path.join(path, f)) for f in METRIC_FILES):
+            departments.append(name)
+    return render_template("perf_show.html", departments=departments)
 
 
 @app.route("/hplus/<path:filename>")

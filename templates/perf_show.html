@@ -40,12 +40,11 @@
 
                     </li>
 
+                    {% for department in departments %}
                     <li>
-                        <a id="SamuraiShowdownNETFLIX" onclick="" href="#"><i class="fa fa-laptop"></i> <span class="nav-label">侍魂晓-性能数据</span></a>
+                        <a class="dept-link" id="{{ department }}" href="#"><i class="fa fa-bar-chart-o"></i> <span class="nav-label">{{ department }}</span></a>
                     </li>
-                    <li>
-                        <a id="warriors" href="#"><i class="fa fa-bar-chart-o"></i> <span class="nav-label">warriors-性能数据</span></a>
-                    </li>
+                    {% endfor %}
                 </ul>
 
             </div>
