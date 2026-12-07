@@ -26,18 +26,20 @@ def perfData():
     gpu_data = []
     fps_data = []
     memory_data = []
+    temperature_data = []
 
     pakname = request.values.get('department')
 
     try:
-        cpu_data, gpu_data, fps_data, memory_data = getPerfData('./static/' + pakname)
+        cpu_data, gpu_data, fps_data, memory_data, temperature_data = getPerfData('./static/' + pakname)
     except:
         print('this request has no department')
     return jsonify({
         "cpu_data" : cpu_data,
         "gpu_data" : gpu_data,
         "fps_data" : fps_data,
-        "memory_data" : memory_data
+        "memory_data" : memory_data,
+        "temperature_data" : temperature_data
     })
 
 

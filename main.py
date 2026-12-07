@@ -1,4 +1,8 @@
 import time
+import re
+import subprocess
+import sys
+import threading
 import requests
 import tidevice
 from tidevice._perf import DataType
@@ -25,6 +29,8 @@ file.close()
 file = open('./static/'+ packname +'/gpu.txt', 'w', encoding='utf-8')
 file.close()
 file = open('./static/'+ packname +'/memory.txt', 'w', encoding='utf-8')
+file.close()
+file = open('./static/'+ packname +'/temperature.txt', 'w', encoding='utf-8')
 file.close()
 
 t = tidevice.Device()
@@ -74,6 +80,32 @@ def writePerfData(path, data:dict, value='value'):
         filename.write('\n')
 
 
+# pyidevice 可执行文件路径（优先使用当前虚拟环境里的）
+PYIDEVICE = os.path.join(os.path.dirname(sys.executable), 'pyidevice.exe')
+if not os.path.exists(PYIDEVICE):
+    PYIDEVICE = 'pyidevice'
+
+
+# 定时通过 py-ios-device 读取电池温度并写入文件
+def collectTemperature(stop_event, interval=2):
+    path = './static/' + packname + '/temperature.txt'
+    while not stop_event.is_set():
+        try:
+            out = subprocess.run([PYIDEVICE, 'battery'], capture_output=True, text=True, timeout=15)
+            match = re.search(r'temperature=(-?\d+)', out.stdout + out.stderr)
+            if match:
+                # 原始值为 0.01℃，换算成摄氏度
+                value = round(int(match.group(1)) / 100, 2)
+                with open(path, 'a') as f:
+                    f.write("%s, %s" % (value, int(time.time() * 1000)))
+                    f.write('\n')
+            else:
+                print('temperature not found:', out.stdout, out.stderr)
+        except Exception as e:
+            print('collect temperature failed:', e)
+        stop_event.wait(interval)
+
+
 # python连接远程服务器，发送文件
 def uploadData(url, file_path):
     data = {'file': open(file_path, 'rb')}
@@ -99,9 +131,16 @@ def callback(_type: tidevice.DataType, value: dict):
 
 
 # 在这里修改需要跑的包名以及性能数据
+stopTempEvent = threading.Event()
+tempThread = threading.Thread(target=collectTemperature, args=(stopTempEvent,), daemon=True)
+tempThread.start()
+
 perf.start(config.PackageName, callback=callback)
 time.sleep(config.perfTime)
 perf.stop()
+
+stopTempEvent.set()
+tempThread.join(timeout=20)
 
 
 print(memory_list, cpu_list, fps_list, gpu_list)

@@ -1,3 +1,37 @@
+function plotTemperature(temperatureData) {
+    $.plot($("#flot-line-chart-temperature"), [{
+        data: temperatureData || [],
+        label: "temperature"
+    }], {
+        xaxes: [{
+            mode: 'time'
+        }],
+        yaxes: [{
+            min: 0
+        }],
+        legend: {
+            position: 'sw'
+        },
+        xaxis: {
+            mode: "time",
+            timeformat: "%H:%M:%S"
+        },
+        colors: ["#e74c3c"],
+        grid: {
+            color: "#999999",
+            clickable: true,
+            tickColor: "#D4D4D4",
+            borderWidth: 0,
+            hoverable: true
+        },
+        tooltip: true,
+        tooltipOpts: {
+            content: "%s %x 为 %y ℃",
+            xDateFormat: "%H:%M:%S"
+        }
+    });
+}
+
 var res = $.ajax('/perfdata?department=None',
     {
         dataType: 'json',
@@ -6,6 +40,7 @@ var res = $.ajax('/perfdata?department=None',
             var fps_data = msg.fps_data
             var gpu_data = msg.gpu_data
             var memory_data = msg.memory_data
+            var temperature_data = msg.temperature_data
                 //Flot Multiple Axes Line Char
 $(function() {
 
@@ -205,6 +240,7 @@ $(function() {
     }
 
     doPlot("right");
+    plotTemperature(temperature_data);
 
     $("button").click(function () {
                         doPlot($(this).text());
@@ -236,6 +272,7 @@ $("#SamuraiShowdownNETFLIX").click(function ()
                 var fps_data = msg.fps_data
                 var gpu_data = msg.gpu_data
                 var memory_data = msg.memory_data
+                var temperature_data = msg.temperature_data
 
                 //Flot Multiple Axes Line Char
                 $(function () {
@@ -433,6 +470,7 @@ $("#SamuraiShowdownNETFLIX").click(function ()
                     }
 
                     doPlot("right");
+                    plotTemperature(temperature_data);
 
                     $("button").click(function () {
                         doPlot($(this).text());
@@ -457,6 +495,7 @@ $("#warriors").click(function ()
                 var fps_data = msg.fps_data
                 var gpu_data = msg.gpu_data
                 var memory_data = msg.memory_data
+                var temperature_data = msg.temperature_data
 
                 //Flot Multiple Axes Line Char
                 $(function() {
@@ -657,6 +696,7 @@ $("#warriors").click(function ()
                     }
 
                     doPlot("right");
+                    plotTemperature(temperature_data);
 
                     $("button").click(function() {
                         doPlot($(this).text());
