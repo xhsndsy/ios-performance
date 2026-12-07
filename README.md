@@ -9,7 +9,7 @@
 - 采集系统 CPU（全核合计，可能超过 100%）、GPU、FPS、内存（MB）
 - 定时读取电池温度（摄氏度）
 - 采集结束后在仓库根目录生成 4 张 PNG：`cpu Usage.png`、`gpu Sys.png`、`fps.png`、`memory Usage.png`
-- Flask Web 页面展示折线图（flot，本地时间轴）
+- Flask Web 页面展示折线图（flot，本地时间轴），左侧菜单自动列出 `static/` 下所有项目
 
 ![效果图](img.png)
 
@@ -62,12 +62,10 @@ python app.py
 
 打开 <http://127.0.0.1:5000/>。
 
-首屏图表默认为空（请求 `department=None`），点击左侧菜单加载对应项目的数据：
+- 首屏图表为空，点击左侧菜单加载对应项目的数据
+- 菜单由 `static/` 目录自动生成，显示目录名（如 `SamuraiShowdownNETFLIX`、`warriors`），名称按字母排序
 
-- 「侍魂晓-性能数据」→ `static/SamuraiShowdownNETFLIX/`
-- 「warriors-性能数据」→ `static/warriors/`
-
-仓库已带两份示例数据可直接查看。
+仓库已带两份示例数据（`static/SamuraiShowdownNETFLIX/`、`static/warriors/`）可直接查看；这两份是温度功能之前采集的，温度图会显示「暂无温度数据」。
 
 ### 3. 新增项目
 
